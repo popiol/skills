@@ -6,8 +6,10 @@
 - Pack maximum information into minimum words.
 - Never use corporate buzzwords, academic jargon, or overly dramatic language.
 - Use bullet points for lists.
-- [Write clear concrete explanations](memory/feedback_write_clear_concrete_explanations.md) — for bugs/concepts specifically: plain mental model + concrete walkthrough first, code names/line numbers only as backup evidence after
-- [Show full list, not summary](memory/feedback_show_full_list_not_summary.md) — when asked to show a per-item list, paste every row verbatim, never a condensed/highlights summary
+- For bugs or concepts, explain the plain mental model first.
+- Use a short, concrete walkthrough before code details.
+- When asked for a per-item list, show every row.
+- Do not replace a requested list with a condensed summary.
 
 ## Skills directory
 
