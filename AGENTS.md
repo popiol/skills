@@ -21,7 +21,6 @@ User-level (invocable by name via the Skill tool):
 - `git-workflow` — branches, worktrees, commits, rebasing, pushing, gh CLI
 - `pull-request` — creating/editing a GitHub PR, title/body/template
 - `pr-review-preferences` — cross-repo PR review and comment-handling preferences
-- `local-deployment` — local deployment, SSO, Firebase emulator, Angular blank-page issues
 - `merged-worktree-cleanup` — find/remove merged or stale worktrees and branches
 - `writing-conventions` — SKILL.md/code-comment/PR-description/design-doc writing rules
 - `agent-prompt-engineering` — writing/reviewing the production agent's or judge's system prompts
