@@ -13,7 +13,7 @@ Staleness threshold: 7 days since the branch tip's commit date. Use a different 
 
 1. Confirm the current directory is inside a Git worktree. Use that repository's common Git directory and `git worktree list --porcelain` to inspect every worktree. Do not use `git worktree prune`; it handles stale metadata, not this cleanup.
 2. Identify the primary worktree by comparing each worktree's absolute `git rev-parse --git-dir` with the repository's absolute `git rev-parse --git-common-dir`. The one whose paths match is the primary worktree. If there is not exactly one identifiable primary, stop without removing anything. Never remove it, even if its branch is merged.
-3. The main branches are exactly `main`, `dev`, and `stage` — no other branch counts, and do not add or guess others. Fetch from `origin` first, then confirm each of the three exists as a live `origin` branch with `git ls-remote --heads origin refs/heads/main refs/heads/dev refs/heads/stage`. If the user names a different set of main branches for a repository, use their exact list instead. If none of the three (or the user-given set) can be resolved, stop and report the problem.
+3. The main branch is exactly `master` — do not add or guess others. Fetch from `origin` first, then confirm it exists as a live `origin` branch with `git ls-remote --heads origin refs/heads/master`. If the user names a different main branch for a repository, use that exact branch. If it cannot be resolved, stop and report the problem.
 4. For every other linked worktree whose parent directory is the same as the primary worktree's parent (a direct sibling), evaluate it and record a verdict of **Remove** or **Keep** with its reasoning — the specific evidence behind the verdict, not just a label — instead of silently skipping it:
    - A linked worktree that is not a direct sibling, or that is bare, prunable, detached-HEAD, or otherwise unidentifiable: **Keep**, with that reason.
    - Read the local branch and tip commit from that worktree. Never delete any of the resolved main branches — mark the worktree holding one of them **Keep**. If the same local branch is checked out in another worktree, mark the candidate **Keep** with that reason.
@@ -49,7 +49,7 @@ Staleness threshold: 7 days since the branch tip's commit date. Use a different 
 
 - The primary worktree is never a cleanup candidate.
 - Operate only on direct sibling worktrees listed for this repository, plus local branches not checked out in any worktree; do not remove the primary worktree, arbitrary directories, or a branch checked out anywhere.
-- "Merged" means an ancestor of at least one of the main branches — exactly `main`, `dev`, and `stage` (or the exact set the user names for a repository) — never a guessed or broader list of long-lived branch names.
+- "Merged" means an ancestor of `master`, or of the exact main branch the user names for a repository. Never guess a broader set of long-lived branches.
 - Require positive evidence that the exact branch tip has been merged into one of the resolved main branches, or that its last commit predates the staleness threshold, before marking a candidate **Remove**.
 - Preserve any worktree containing tracked changes or non-ignored untracked files. Ignored files alone do not block cleanup and are removed with the worktree, unless the user specifically asked to preserve them.
 - Delete only the corresponding local branch and same-named `origin` branch, after verifying their tip SHA and merged/staleness status; never delete any of the resolved main branches.
